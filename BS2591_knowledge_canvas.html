@@ -94,7 +94,7 @@ table.mini th{font-size:12px;color:var(--soft)}
 .ctl button{border:0;background:transparent;border-radius:7px;min-width:36px;height:36px;padding:0 10px;font-weight:600}
 .ctl button:hover{background:var(--panel)}
 .ctl .pct{min-width:52px;text-align:center;font-variant-numeric:tabular-nums;font-size:13px;color:var(--soft)}
-.hint{position:absolute;right:14px;bottom:14px;font-size:12.5px;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;z-index:3;max-width:calc(100% - 480px)}
+.hint{position:absolute;right:14px;bottom:14px;font-size:12.5px;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;z-index:3;max-width:calc(100% - 530px)}
 @media (max-width:900px){.hint{display:none}}
 body[data-region=home] #openall,body[data-region=home] #closeall{display:none}
 #side{width:0;flex:none;overflow:hidden;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column;position:relative}
@@ -134,7 +134,7 @@ body[data-region=home] .legend{visibility:hidden}
 <body>
 <header>
  <button id="back" hidden>← Big map</button><button id="prev" class="nav" hidden></button><button id="next" class="nav" hidden></button>
- <div><h1 id="h1">Lecture 1 · The demand side</h1><div class="sub" id="hsub">Carlin and Soskice (2024), Chapter 1</div><div style="color:#dc2626;font-size:12px;font-weight:600;margin-top:3px;">Unofficial revision aid (may not be exhaustive) — please rely primarily on Learning Central and the core textbook for revision.</div></div>
+ <div><h1 id="h1">Lecture 1 · The demand side</h1><div class="sub" id="hsub">Carlin and Soskice (2024), Chapter 1</div><div style="color:var(--red);font-size:12px;font-weight:600;margin-top:3px;">Unofficial revision aid (may not be exhaustive) — please rely primarily on Learning Central and the core textbook for revision.</div></div>
  <div class="legend">
   <span><i style="border-color:var(--slate)"></i>Lecture slides (+ textbook figures they name)</span>
   <span><i style="border-color:var(--ink2)"></i>Topics and equations</span>
@@ -148,7 +148,7 @@ body[data-region=home] .legend{visibility:hidden}
   <div id="world"><svg id="hedges" aria-hidden="true"></svg><svg id="edges" aria-hidden="true"></svg></div>
   <div class="ctl">
    <button id="zout" aria-label="Zoom out">−</button><span class="pct" id="pct">100%</span><button id="zin" aria-label="Zoom in">+</button>
-   <button id="fit">Fit</button><button id="openall">Expand all</button><button id="closeall">Collapse all</button>
+   <button id="fit">Fit</button><button id="openall">Expand all</button><button id="closeall">Collapse all</button><button id="theme" title="Switch light / dark">☾ Dark</button>
   </div>
   <div class="hint">Scroll or drag to move · Ctrl + scroll (or pinch) to zoom · click a box to open it</div>
  </div>
@@ -6921,6 +6921,12 @@ $('closeall').onclick = () => setCol(null, false);
 addEventListener('resize', () => apply());
 
 $('back').onclick = () => flyTo('home');
+// light / dark switch (starts from the system setting; remembered when storage is allowed)
+const root = document.documentElement, sysDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+let theme = null; try { theme = localStorage.getItem('bs2591-theme'); } catch (e) {}
+const paintTheme = () => { const dark = theme ? theme === 'dark' : sysDark(); root.style.colorScheme = dark ? 'dark' : 'light'; $('theme').textContent = dark ? '☀ Light' : '☾ Dark'; };
+$('theme').onclick = () => { const dark = theme ? theme === 'dark' : sysDark(); theme = dark ? 'light' : 'dark'; try { localStorage.setItem('bs2591-theme', theme); } catch (e) {} paintTheme(); };
+paintTheme();
 $('prev').onclick = () => flyTo($('prev').dataset.to);
 $('next').onclick = () => flyTo($('next').dataset.to);
 const okReg = h => h === 'home' || ORDER.includes(h);
